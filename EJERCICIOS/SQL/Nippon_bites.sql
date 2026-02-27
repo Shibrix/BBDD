@@ -38,8 +38,8 @@ INSERT INTO MENU VALUES
 	
 	
 INSERT INTO MIEMBRO VALUES
-	('A','2023-01-07'),
-	('B','2023-01-09'),
+	('A','2026-01-07'),
+	('B','2026-01-09'),
 	('C',NULL),
 	('D','2020-01-03');
 

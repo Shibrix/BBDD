@@ -1,0 +1,99 @@
+--ESTOY USANDO LA BASE DE DATOS DE NIPPON_BITES--
+
+--Para usar CONCAT--
+SELECT
+CONCAT('El menú ',nombre_producto,' vale ',precio,'€')
+FROM menu;
+
+--Aquí aplicamos el distinct para que nos salga solamente una vez--
+SELECT DISTINCT
+CONCAT('El cliente ',id_cliente,' acudió el día ',fecha_pedido)
+FROM ventas;
+
+--concat con distinct y con left,right y substr--
+SELECT DISTINCT
+CONCAT('El cliente ',id_cliente,' acudió el día ',
+RIGHT (fecha_pedido,2),'/',SUBSTR(fecha_pedido,6,2),'/',LEFT(fecha_pedido,4))
+FROM ventas;
+
+--comando IN--
+SELECT*
+FROM ventas
+WHERE fecha_pedido IN('2025-01-01','2025-01-07','2025-01-16');
+
+SELECT id_producto,
+nombre_producto,
+precio,
+'5%' AS descuento,
+(precio*0.95) AS 'precio descuento'
+FROM menu
+WHERE id_producto IN (2, 4, 6, 8, 10, 12, 14, 16, 18, 20);
+
+--Comando BETWEEN--
+SELECT*FROM ventas
+WHERE fecha_pedido BETWEEN '2025-01-01' AND '2025-01-31';
+
+SELECT*FROM menu
+WHERE precio BETWEEN 10 AND 12;
+
+--Comando CEIL--
+SELECT id_producto AS Codigo,
+nombre_producto AS Nombre,
+precio/2 AS 'Medio menú',
+CEIL(precio/2/2) AS 'monedas 2 euros',
+(precio/2)%2 AS 'menú que puedo pagar'
+FROM menu
+WHERE (precio/2)% 2=0;
+
+--Realizar listado de todas las ventas realizadas en el primer cuatrimestre del año--
+SELECT*FROM
+ventas
+WHERE fecha_pedido BETWEEN '2025-01-01' AND '2025-03-31';
+
+--Otra manera de hacer el apartado anterior--
+SELECT*FROM
+ventas
+WHERE SUBSTR(fecha_pedido,6,2) IN ('1','2','3') AND LEFT(fecha_pedido,4)='2025';
+
+--Todos los clientes que se encuentren entre la A y la C--
+SELECT*
+FROM miembro
+WHERE id_cliente BETWEEN 'A' AND 'C';
+
+--Lista todos aquellos clientes que no sean miembros--
+SELECT*FROM
+miembro
+WHERE fecha_alta IS NULL;
+
+--hacer que ponga "El cliente X es miembro desde el DD/MM/YYYY"--
+SELECT
+CONCAT('El cliente ',id_cliente,' es miemebro desde el ', RIGHT(fecha_alta,2),'/',SUBSTRING(fecha_alta,6,2),
+'/', LEFT(fecha_alta,4))
+FROM miembro
+WHERE fecha_alta IS NOT NULL;
+
+SELECT
+CONCAT('El cliente ',id_cliente,' es miembro desde el ', DATE_FORMAT(fecha_alta,'%d/%m/%Y'))
+FROM miembro
+WHERE fecha_alta IS NOT NULL;
+
+--hacer que ponga "El cliente X es miembro desde hace X días"--
+SELECT
+CONCAT('El cliente ',id_cliente,' es miembro desde hace ',DATEDIFF(NOW(),fecha_alta),' días')
+FROM miembro
+WHERE fecha_alta IS NOT NULL;
+
+--listar todos los alumnos cuyo apellido empiece por g--
+'g%'
+--listar todos los alumnos cuyo apellido termine por z--
+'%z'
+--listar todos los alumnos cuyo apellido contenga gXmez--
+'g_mez'
+--listar todos aquellos productos que contengan la letra u como segundo caracter--
+SELECT*
+FROM menu
+WHERE nombre_producto LIKE '_u%';
+
+
+
+	 

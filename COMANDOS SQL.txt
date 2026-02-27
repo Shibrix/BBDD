@@ -1,0 +1,6 @@
+COMANDOS SQL:
+
+-CREAR TABLA: CREATE TABLE "NOMBRE"
+-SHOW DATABASES: para ver las bases de datos
+-USE DATABASE "NOMBRE": para usar la base de datos concreta
+-DESC "NOMBRE TABLA": para ver cómo está creada la estructura de la tabla
