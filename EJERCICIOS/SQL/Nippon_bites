@@ -94,6 +94,30 @@ SELECT*
 FROM menu
 WHERE nombre_producto LIKE '_u%';
 
+--JOIN--
+--personas con fecha de alta y dias que han ido al restaurante--
+SELECT m.id_cliente, m.fecha_alta, v.fecha_pedido
+FROM miembro m 
+	INNER JOIN ventas v ON m.id_cliente = v.id_cliente;
 
+--usando solo joins, decir qué usuarios nunca han consumido--
+SELECT*
+FROM miembro m
+	LEFT JOIN ventas v ON m.id_cliente = v.id_cliente
+WHERE v.id_cliente IS NULL;--Es un OUTER JOIN (mirar la chuleta), precisamente para ver los que nunca han consumido--
 
-	 
+--indicar qué cantidad de dinero se gastó cada cliente durante la celebración del año nuevo lunar(7/1/2025)--
+SELECT mi.id_cliente,SUM(m.precio)
+FROM ventas v
+	INNER JOIN miembro mi ON v.id_cliente = mi.id_cliente
+	INNER JOIN menu m ON v.id_producto = m.id_producto	
+WHERE v.fecha_pedido = '2025/01/07'
+GROUP BY mi.id_cliente;
+
+--Realizar un listado de todos los menús con base de arroz(el sushi y el curry), indicando el nombre (en mayúsculas) y su precio--
+--expresado en euros--
+SELECT UPPER(nombre_producto) AS nombre,
+CONCAT(LEFT(precio,2),'€') AS precio
+FROM menu
+WHERE nombre_producto IN('sushi','curry');--Mejor usar el IN porque tarde menos en procesar los datos--
+

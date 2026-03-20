@@ -73,3 +73,60 @@ DELETE FROM cursos
 	
 DELETE FROM inscripciones
 	WHERE id_estudiantes=2;
+	
+	
+	
+--Muestra el nombre de los ingredientes y cuántas veces aparecen en total en todas las hamburguesas de la carta.
+--Ordena el resultado de mayor a menor frecuencia.
+SELECT i.nombre AS ingredientes, COUNT(*)AS frecuencia
+FROM hamburguesa_ingrediente hi
+	INNER JOIN ingrediente i ON hi.id_ingrediente=i.id
+GROUP BY i.nombre
+ORDER BY frecuencia DESC;
+
+--Muestra el nombre de las hamburgueserías que tienen al menos una hamburguesa con una nota media superior a 9.
+SELECT AVG(vh.valoracion),hm.nombre, h.nombre
+FROM valoracion_hamburguesa vh
+	INNER JOIN hamburguesa h ON vh.id_hamburguesa=h.id
+	INNER JOIN hamburgueseria hm ON h.id_hamburgueseria=hm.id
+GROUP BY hm.nombre, h.nombre
+HAVING AVG(vh.valoracion)>9;
+
+--Muestra el nombre del cliente y el precio medio de las hamburguesas que ha valorado.
+--Solo queremos ver a los clientes que han gastado, de media, más de 15€ por hamburguesa.
+SELECT vh.nombre_cliente, AVG(h.precio) AS 'precio_medio'
+FROM valoracion_hamburguesa vh
+	INNER JOIN hamburguesa h ON vh.id_hamburguesa=h.id
+GROUP BY vh.nombre_cliente
+HAVING AVG(h.precio)>15
+ORDER BY AVG(h.precio) DESC;
+
+--Muestra el nombre de la hamburguesa y el nombre del ingrediente únicamente para aquellas hamburguesas
+--que contengan el ingrediente 'Trufa' (o 'Bacon') 
+SELECT h.nombre, i.nombre
+FROM hamburguesa_ingrediente hi
+	INNER JOIN ingrediente i ON hi.id_ingrediente=i.id
+	INNER JOIN hamburguesa h ON hi.id_hamburguesa=h.id
+WHERE i.nombre= 'Bacon'
+ORDER BY h.nombre ASC;
+
+--Muestra el nombre de la hamburguesería que ha recibido más valoraciones en total.
+--El resultado debe mostrar una sola fila con dos columnas: el nombre del local y el número total de críticas que tiene.
+SELECT hm.nombre, COUNT(vh.valoracion) AS total
+FROM valoracion_hamburguesa vh
+	INNER JOIN hamburguesa h ON vh.id_hamburguesa=h.id
+	INNER JOIN hamburgueseria hm ON h.id_hamburgueseria= hm.id
+GROUP BY hm.nombre
+ORDER BY total DESC
+LIMIT 1;
+
+--Muestra el nombre de la hamburguesería y el número de ingredientes distintos que utiliza en total entre todas sus hamburguesas.
+--Ordena los resultados de la que usa más variedad de ingredientes a la que menos
+SELECT hm.nombre, COUNT(DISTINCT i.id)
+FROM hamburguesa_ingrediente hi
+	INNER JOIN hamburguesa h ON hi.id_hamburguesa=h.id
+	INNER JOIN ingrediente i ON hi.id_ingrediente= i.id
+	INNER JOIN hamburgueseria hm ON h.id_hamburgueseria=hm.id
+GROUP BY hm.nombre
+ORDER BY COUNT(DISTINCT i.id) DESC;
+

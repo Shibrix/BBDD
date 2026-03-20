@@ -59,3 +59,12 @@ UPDATE MIEMBRO
 	
 
 SELECT*FROM VENTAS;
+
+--Generar los distintos posibles menús a partir de los productos disponibles, con primero, segundo y postre (mochis variados de 3,5 €)--
+--indicando el valor final del menú--
+SELECT CONCAT('1º. ',m1.nombre_producto) AS primeros, CONCAT('2º. ', m2.nombre_producto) AS segundos,
+'Mochis variados' AS postre, CONCAT(m1.precio+m2.precio+3.5,' €') AS total
+FROM menu m1
+	CROSS JOIN menu m2
+WHERE m1.id_producto<>m2.id_producto;
+
